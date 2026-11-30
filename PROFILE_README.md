@@ -3,9 +3,9 @@
 
 # Aditya Samsher Singh
 
-**Analytics Engineer · Full-Stack & Applied AI** · Mumbai, India
+**Full-Stack AI Engineer** · Mumbai, India
 
-_I build internal data platforms, BI tools and production web/mobile apps, end to end, from database schema and API design through deployment._
+_I build production platforms businesses run on every day, end to end, and add AI where it actually helps._
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=netlify&logoColor=white)](https://commanderportfolio.netlify.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aditya-singh-89b884189)
@@ -18,7 +18,7 @@ _I build internal data platforms, BI tools and production web/mobile apps, end t
 
 ### Now
 
-- **Analytics Engineer (Data & Automation) @ ELETTRO** (Jan 2026 – present): replacing Excel-based workflows with centralized data platforms, reporting and dashboards.
+- **Software Engineer – AI & Platforms @ ELETTRO** (Jun 2026 – present): sole engineer on FieldPulse (used daily by a 10–25 person sales team) and the Intelligence Portal (sales reporting cut from days to minutes). Joined as Analytics Engineer in Jan 2026.
 - Solo-built **FieldPulse** (~173 REST endpoints, 26 entities), later spun out as **[fieldpulse.in](https://fieldpulse.in)**, and the **ELETTRO Intelligence Portal** (40+ endpoints) with LLM features: structured outputs and RAG search.
 - Production focus: retry logic, idempotent async handlers, structured logging, RBAC, multi-tenant / row-level security, rate limiting.
 

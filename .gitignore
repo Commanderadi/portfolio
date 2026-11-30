@@ -4,3 +4,21 @@ dist
 .DS_Store
 _template-ref
 *.tsbuildinfo
+
+# Personal files that live in this folder but must never be published
+StudyVault/
+.claude/
+Daily_Log.md
+daily_log.html
+daily_schedule.html
+Study_Roadmap.md
+Study_Roadmap.pdf
+roadmap_tracker.html
+linkedin-cover*.png
+
+# Office lock files
+~$*
+
+# Private resume files (contain phone number) — the site serves public/resume.pdf
+Aditya_Singh_Resume.docx
+Aditya_Singh_Resume.pdf

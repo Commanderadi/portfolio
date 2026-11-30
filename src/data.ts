@@ -1,373 +1,310 @@
-export type ProjectCategory =
-  | 'production'
-  | 'fullstack'
-  | 'ai'
-  | 'analytics'
-  | 'cv';
+// All site content lives here. Edit text in this file; layout lives in App.tsx.
+
+export const profile = {
+  name: 'Aditya Singh',
+  role: 'Full-Stack AI Engineer',
+  tagline:
+    'I build production platforms that businesses run on every day, and add AI where it actually helps.',
+  current: 'Software Engineer – AI & Platforms at ELETTRO',
+  location: 'Mumbai, India',
+  email: 'adityasingh3499@gmail.com',
+  github: 'https://github.com/Commanderadi',
+  linkedin: 'https://www.linkedin.com/in/aditya-singh-89b884189/',
+  avatar: 'https://avatars.githubusercontent.com/u/92989828?v=4',
+  resume: '/resume.pdf',
+};
+
+export const stats = [
+  { value: '2', label: 'production platforms used daily' },
+  { value: '210+', label: 'REST endpoints shipped' },
+  { value: '16', label: 'mobile app releases' },
+  { value: '26K+', label: 'sales records analysed' },
+];
+
+export interface CaseStudy {
+  slug: string;
+  name: string;
+  status: string;
+  summary: string;
+  problem: string;
+  results: string[];
+  built: string[];
+  infra: string;
+  metrics: { value: string; label: string }[];
+  stack: string[];
+  link?: { href: string; label: string };
+  caseStudy?: string;
+}
+
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'fieldpulse',
+    name: 'FieldPulse',
+    status: 'In production · used daily · now a SaaS',
+    summary:
+      'Field sales force automation for a manufacturer’s sales team, later spun out as a SaaS product for Indian distributors.',
+    problem:
+      'Field visits, odometer readings and quotations were tracked over WhatsApp and Excel, with no reliable way to verify where sales reps actually were.',
+    results: [
+      'Used daily by a 10–25 person sales team',
+      'Visit reporting moved fully off WhatsApp and Excel',
+      'Managers see every rep’s visits live, the same day',
+      'Fake visits get flagged; inflated travel and fuel claims are curbed',
+    ],
+    built: [
+      'Flutter app (29 screens, 16 releases) with GPS-verified visit check-in/out and a background location tracker',
+      'Odometer capture verified with photo EXIF data and OCR',
+      'NestJS + PostgreSQL backend: 20 modules, ~173 REST endpoints, 26 entities (TypeORM)',
+      'Scheduled fraud-detection pipeline (mock GPS, impossible speed, idle time) shown on a live Socket.IO map',
+      'Quotation-to-invoice flows and a React admin dashboard for managers',
+    ],
+    infra:
+      'Self-hosted on Hetzner with Docker, nginx, Redis, Cloudflare R2 and Let’s Encrypt. Four GitHub Actions pipelines handle deploys and signed Android builds.',
+    metrics: [
+      { value: '~173', label: 'REST endpoints' },
+      { value: '26', label: 'database entities' },
+      { value: '16', label: 'app releases' },
+      { value: '10–25', label: 'daily users' },
+    ],
+    stack: ['NestJS', 'TypeScript', 'PostgreSQL', 'Flutter', 'React', 'Redis', 'Socket.IO', 'Docker'],
+    link: { href: 'https://fieldpulse.in', label: 'fieldpulse.in' },
+    caseStudy: 'https://github.com/Commanderadi/fieldpulse-case-study',
+  },
+  {
+    slug: 'intelligence',
+    name: 'ELETTRO Intelligence Portal',
+    status: 'In production · used by management',
+    summary:
+      'A sales intelligence platform that turns a manufacturer’s raw sales exports into decisions.',
+    problem:
+      'Sales data lived in Excel exports. Management had no single view of customers, regions or product performance.',
+    results: [
+      'Sales reporting cut from days of manual Excel work to minutes',
+      'One view of 26K+ records and ₹29.65 Cr of revenue for management',
+      'Silent data bug found and fixed: 1,200+ production rows repaired',
+    ],
+    built: [
+      'Excel/CSV ingestion with automated geo-enrichment into PostgreSQL',
+      'RFM customer segmentation, risk scoring and Pareto/ABC product analytics',
+      'Interactive India map and fiscal-year-aware PDF reports',
+      'AI assistant over the sales data using hosted LLMs with structured outputs and retrieval (RAG)',
+      'Found and fixed a silent customer-matching bug, backfilling 1,200+ production rows',
+    ],
+    infra:
+      'Next.js front end, FastAPI with hand-written SQLAlchemy Core, PostgreSQL on Neon, JWT auth.',
+    metrics: [
+      { value: '40+', label: 'REST endpoints' },
+      { value: '26K+', label: 'sales records' },
+      { value: '₹29.65 Cr', label: 'revenue tracked' },
+      { value: 'Days → min', label: 'reporting time' },
+    ],
+    stack: ['Next.js', 'FastAPI', 'Python', 'PostgreSQL', 'SQLAlchemy', 'Leaflet', 'Recharts', 'LLM APIs'],
+    caseStudy: 'https://github.com/Commanderadi/elettro-intelligence-case-study',
+  },
+];
+
+export type ProjectCategory = 'AI & ML' | 'Full-stack' | 'Data & BI' | 'Computer vision';
 
 export interface Project {
-  title: string;
-  description: string;
-  tags: string[];
+  name: string;
   category: ProjectCategory;
-  /** null for projects with no public repo (e.g. private/proprietary work) */
-  link: string | null;
+  description: string;
+  stack: string[];
+  repo: string;
+  demo?: string;
 }
+
+const GH = 'https://github.com/Commanderadi';
 
 export const projects: Project[] = [
   {
-    title: 'FieldPulse — Field Sales Force Automation',
+    name: 'Autonomous Research Agent',
+    category: 'AI & ML',
     description:
-      'Field sales force automation platform built end-to-end as the sole engineer — Flutter mobile app, NestJS/PostgreSQL backend (20 domain modules, ~173 REST endpoints, 26 entities via TypeORM), and a React 19 admin dashboard. GPS-verified visit check-in/out with a background location tracker and EXIF/OCR-verified odometer capture, quotation-to-invoice flows, and a scheduled fraud-detection pipeline (mock-GPS, impossible-speed, idle-time) surfaced on a Socket.IO live map. Self-hosted production infra on Hetzner (Docker, Redis, nginx, Let’s Encrypt, Cloudflare R2) with 4 GitHub Actions pipelines for automated deploys and signed Android builds. Built for K.N. Elettro Industries, then spun out as fieldpulse.in as SaaS for other Indian distributors. Flutter app: v2.7.1, 16 releases, 29 screens, live on Google Play (closed testing).',
-    tags: [
-      'NestJS',
-      'React',
-      'Flutter',
-      'PostgreSQL',
-      'Redis',
-      'Cloudflare R2',
-      'Socket.IO',
-      'TypeORM',
-    ],
-    category: 'production',
-    link: null,
+      'Scheduled NLP agent: collects articles, extracts entities and keywords with spaCy, summarises them with a Hugging Face T5 model, and serves results in a Gradio UI.',
+    stack: ['Python', 'spaCy', 'Transformers', 'Gradio'],
+    repo: `${GH}/autonomous_research_agent`,
   },
   {
-    title: 'ELETTRO Intelligence Platform',
+    name: 'QuantumTrade Pro',
+    category: 'Full-stack',
     description:
-      'Full-stack, multi-tenant sales analytics platform for KN Elettro Industries, solo-architected end to end (40+ REST endpoints, ~11K lines). Next.js 16 + FastAPI + hand-written SQLAlchemy Core on Neon Postgres. Excel/CSV ingestion with automated geo-enrichment, RFM customer segmentation and risk scoring, an interactive India choropleth, Pareto/ABC product analytics, dynamic fiscal-year-aware PDF reporting, and an AI chatbot over the sales data. Root-caused and fixed a silent data-integrity bug in customer-matching, backfilling 1,200+ production rows.',
-    tags: [
-      'Next.js',
-      'FastAPI',
-      'SQLAlchemy',
-      'PostgreSQL (Neon)',
-      'Leaflet',
-      'Recharts',
-      'JWT',
-      'AI/ML',
-    ],
-    category: 'production',
-    link: null,
+      'Market intelligence for Indian and global markets: live index and crypto data, portfolio tracking and risk scoring, with JWT auth.',
+    stack: ['React', 'Node.js', 'Express', 'MySQL'],
+    repo: `${GH}/quantumtrade-pro`,
   },
   {
-    title: 'QuantumTrade Pro',
+    name: 'Crypto Dashboard',
+    category: 'Full-stack',
     description:
-      'Financial intelligence platform for Indian & global markets: live NIFTY 50/SENSEX and NSE/BSE data, Indian crypto (WazirX, CoinDCX), portfolio tracking and risk scoring, AI-generated trading signals, sentiment analysis, and natural-language market queries. React frontend, Node/Express + MySQL backend with JWT/bcrypt auth, CoinGecko and Alpha Vantage market data.',
-    tags: ['React', 'Node.js', 'Express', 'MySQL', 'JWT', 'REST'],
-    category: 'fullstack',
-    link: 'https://github.com/Commanderadi/quantumtrade-pro',
+      'Live crypto prices, interactive charts and trends, with a CatBoost model for price forecasting.',
+    stack: ['React', 'TypeScript', 'Chart.js', 'CatBoost'],
+    repo: `${GH}/crypto-dashboard`,
+    demo: 'https://intelicrypto.netlify.app',
   },
   {
-    title: 'Sahay — Community Health Clinic Management',
+    name: 'Sahay',
+    category: 'Full-stack',
     description:
-      'MERN app for managing community health clinics: JWT-based auth with 3 role-based access levels (NGO, Admin, Visitor), clinic CRUD with name/city search, and a 7-endpoint REST API for auth and clinic management. Hardened with bcrypt password hashing, Helmet security headers, rate limiting, and CORS/input validation.',
-    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'Tailwind'],
-    category: 'fullstack',
-    link: 'https://github.com/Commanderadi/Sahay-Community-Health',
+      'Connects communities with verified health clinics: role-based access for three user types, clinic search, and a hardened REST API (rate limiting, Helmet, bcrypt).',
+    stack: ['React', 'Node.js', 'MongoDB', 'JWT'],
+    repo: `${GH}/Sahay-Community-Health`,
+    demo: 'https://sahaycommunity.netlify.app',
   },
   {
-    title: 'AI Portfolio Platform',
+    name: 'CSV-to-JSON API',
+    category: 'Full-stack',
     description:
-      'Crypto portfolio analytics with Chart.js, Node API, CatBoost forecasting module, fraud-style heuristics.',
-    tags: ['TypeScript', 'React', 'Chart.js', 'Node.js', 'Python', 'CatBoost'],
-    category: 'fullstack',
-    link: 'https://github.com/Commanderadi/crypto-dashboard',
+      'Node.js REST API with a hand-written CSV parser that converts large CSV files to JSON and batch-loads them into MySQL.',
+    stack: ['Node.js', 'Express', 'MySQL'],
+    repo: `${GH}/csv-to-json-api`,
   },
   {
-    title: 'Real-time Chat Application',
+    name: 'Student Result Management System',
+    category: 'Full-stack',
     description:
-      'Teams-style chat with Chat Engine API and WebSocket messaging.',
-    tags: ['React', 'WebSockets', 'Chat Engine'],
-    category: 'fullstack',
-    link: 'https://github.com/Commanderadi/Chat-application',
+      'Multi-portal system for managing student results, with CRUD operations, notices and session-based logins.',
+    stack: ['PHP', 'MySQL'],
+    repo: `${GH}/Student-Result-Management-System`,
   },
   {
-    title: 'CSV-to-JSON API',
+    name: 'Financial Analytics',
+    category: 'AI & ML',
     description:
-      'Hand-rolled CSV parser REST API with MySQL persistence, tuned for large batches.',
-    tags: ['Node.js', 'MySQL', 'REST'],
-    category: 'fullstack',
-    link: 'https://github.com/Commanderadi/csv-to-json-api',
+      'Stock analytics for AAPL, GOOGL and MSFT: yfinance data, moving-average/EMA/RSI features, exploratory analysis and Random Forest price regression.',
+    stack: ['Python', 'pandas', 'scikit-learn', 'yfinance'],
+    repo: `${GH}/Financial-Analytics`,
   },
   {
-    title: 'Student Result Management System',
+    name: 'College Event Feedback Analysis',
+    category: 'Data & BI',
     description:
-      'Multi-portal academic records: CRUD, notices, sessions, PHP + MySQL.',
-    tags: ['PHP', 'MySQL', 'XAMPP'],
-    category: 'fullstack',
-    link: 'https://github.com/Commanderadi/Student-Result-Management-System',
+      'Survey KPI analysis and VADER sentiment scoring of college event feedback.',
+    stack: ['Python', 'pandas', 'NLTK', 'seaborn'],
+    repo: `${GH}/College-Event-Feedback-Analysis`,
   },
   {
-    title: 'Autonomous Research Agent',
+    name: 'E-commerce Sales Dashboard',
+    category: 'Data & BI',
     description:
-      'AI research assistant with an end-to-end agentic pipeline: scrapes article URLs (newspaper3k), cleans and preprocesses text (spaCy — stopword removal, lemmatization, NER, keyword extraction), then runs abstractive/extractive summarization with a Hugging Face T5 model and configurable compression, processing each article in ~10-30 seconds. Batch processing with result caching, daily-scheduled automation (APScheduler) with email/webhook notifications, and a Gradio UI. Deployed on Hugging Face Spaces.',
-    tags: ['Python', 'spaCy', 'HuggingFace', 'Gradio', 'newspaper3k', 'APScheduler'],
-    category: 'ai',
-    link: 'https://github.com/Commanderadi/autonomous_research_agent',
+      'Power BI dashboard with sales KPIs, DAX measures, and seasonal and regional trends.',
+    stack: ['Power BI', 'DAX'],
+    repo: `${GH}/E-commerce-Sales-Dashboard`,
   },
   {
-    title: 'Financial Analytics & Prediction',
+    name: 'Social Media Campaign Dashboard',
+    category: 'Data & BI',
     description:
-      'Market EDA, technical indicators, Linear Regression vs LSTM comparison with standard metrics.',
-    tags: ['Python', 'LSTM', 'pandas', 'scikit-learn'],
-    category: 'ai',
-    link: 'https://github.com/Commanderadi/Financial-Analytics-',
+      'Power BI dashboard analysing campaign ROI and ad spend across social channels.',
+    stack: ['Power BI', 'DAX'],
+    repo: `${GH}/Social-Media-Campaign-Performance-Dashboard`,
   },
   {
-    title: 'E-commerce Sales Dashboard',
+    name: 'Vehicle Detection',
+    category: 'Computer vision',
     description:
-      'Power BI sales KPIs, DAX, seasonal and regional insights from internship work.',
-    tags: ['Power BI', 'DAX', 'Excel'],
-    category: 'analytics',
-    link: 'https://github.com/Commanderadi/E-commerce-Sales-Dashboard-',
+      'Detects vehicles in images and video using Haar cascades and YOLOv3 (COCO).',
+    stack: ['Python', 'OpenCV', 'YOLOv3'],
+    repo: `${GH}/Vehicle-Detection`,
   },
   {
-    title: 'Social Media Campaign Dashboard',
+    name: 'Pedestrian Detection',
+    category: 'Computer vision',
     description:
-      'Marketing ROI across channels; Power BI + DAX (Future Interns program).',
-    tags: ['Power BI', 'DAX', 'Marketing Analytics'],
-    category: 'analytics',
-    link: 'https://github.com/Commanderadi/Social-Media-Campaign-Performance-Dashboard',
-  },
-  {
-    title: 'College Event Feedback Analysis',
-    description:
-      'Survey + NLTK VADER sentiment, charts in Colab.',
-    tags: ['Python', 'NLTK', 'pandas', 'matplotlib'],
-    category: 'analytics',
-    link: 'https://github.com/Commanderadi/College-Event-Feedback-Analysis',
-  },
-  {
-    title: 'Vehicle Detection System',
-    description:
-      'Haar cascades + YOLOv3 on COCO; image & video.',
-    tags: ['Python', 'OpenCV', 'YOLOv3'],
-    category: 'cv',
-    link: 'https://github.com/Commanderadi/Vehicle-Detection',
-  },
-  {
-    title: 'Pedestrian Detection System',
-    description:
-      'HOG + SVM real-time and static detection module.',
-    tags: ['Python', 'OpenCV', 'HOG', 'SVM'],
-    category: 'cv',
-    link: 'https://github.com/Commanderadi/Pedestrian-detection',
+      'Detects pedestrians in images and live webcam feeds using HOG features and a linear SVM.',
+    stack: ['Python', 'OpenCV', 'HOG', 'SVM'],
+    repo: `${GH}/Pedestrian-detection`,
   },
 ];
 
-export const categoryLabel: Record<ProjectCategory, string> = {
-  production: 'Production',
-  fullstack: 'Full-Stack',
-  ai: 'AI / ML',
-  analytics: 'Analytics',
-  cv: 'Computer Vision',
-};
+export const projectCategories: ProjectCategory[] = ['AI & ML', 'Full-stack', 'Data & BI', 'Computer vision'];
 
-export interface CareerItem {
+export interface Role {
+  title: string;
   period: string;
+  points: string[];
+}
+
+export interface Job {
   company: string;
-  employmentType: string;
-  location: string;
-  title: string;
-  description: string;
-  stack: string;
+  meta: string;
+  roles: Role[];
 }
 
-/** Newest first (aligned with LinkedIn experience) */
-export const career: CareerItem[] = [
+export const experience: Job[] = [
   {
-    period: 'Jan 2026 — Present',
     company: 'ELETTRO',
-    employmentType: 'Full-time',
-    location: 'Mumbai, Maharashtra, India · On-site',
-    title: 'Analytics Engineer (Data & Automation)',
-    description:
-      'Design and develop internal data platforms and automation that turn operational and sales data into structured intelligence. Build scalable data pipelines, analytics frameworks, and operational tools that improve reporting accuracy, visibility, and efficiency. Partner with management and ops to replace manual Excel-heavy workflows with centralized data infrastructure and analytics dashboards. Ship LLM-backed features on the Intelligence Portal using hosted, multi-provider model APIs—structured outputs, retrieval / RAG patterns, tool-style steps, and evaluation-minded review for sensitive signals. Apply production-style API design: contracts, retries, idempotent async handlers, secrets hygiene, and structured logging. Key deliverables: the Intelligence Portal (40+ REST endpoints) and FieldPulse (formerly FOAP), a field sales platform with ~173 REST endpoints and 26 database entities, later spun out as fieldpulse.in.',
-    stack:
-      'PostgreSQL · Data pipelines · Dashboards · FieldPulse & Intelligence Portal · NestJS · React · Flutter · FastAPI · Redis · Object storage · Hosted LLM APIs · Docker · CI/CD · TypeScript · RAG · LLM evaluation patterns',
+    meta: 'Full-time · Mumbai',
+    roles: [
+      {
+        title: 'Software Engineer – AI & Platforms',
+        period: 'Jun 2026 – Present',
+        points: [
+          'Sole engineer on FieldPulse and the Intelligence Portal: design, build, deployment and day-to-day support.',
+          'Run production on self-hosted infrastructure with automated CI/CD.',
+        ],
+      },
+      {
+        title: 'Analytics Engineer (Data & Automation)',
+        period: 'Jan 2026 – May 2026',
+        points: [
+          'Replaced Excel-based sales and operations reporting with PostgreSQL data, Python automation and dashboards.',
+        ],
+      },
+    ],
   },
   {
-    period: 'Jul 2025 — Dec 2025',
-    company: "Key's Concept",
-    employmentType: 'Part-time',
-    location: 'Mumbai Metropolitan Region · On-site',
-    title: 'Analyst & Applied AI Engineer',
-    description:
-      'Data analytics, automation, and applied AI for a financial and tax consultancy. Analyzed financial data across client portfolios (tax filings, investments, insurance) for tax planning and optimization insights. Built Python- and Excel-based automation for reporting. Delivered internal analytics dashboards for operational and client metrics. Explored AI for financial document processing, client segmentation, and revenue forecasting.',
-    stack:
-      'Python · Generative AI · Excel automation · Dashboards · Financial analytics · NLP · Segmentation · Forecasting',
+    company: 'Key’s Concept',
+    meta: 'Part-time · Mumbai',
+    roles: [
+      {
+        title: 'Analyst & Applied AI Engineer',
+        period: 'Jul 2025 – Dec 2025',
+        points: [
+          'Analysed client financial data (tax filings, investments, insurance) for a tax consultancy and automated recurring reporting with Python and Excel.',
+        ],
+      },
+    ],
   },
   {
-    period: 'Sep 2025 — Oct 2025',
     company: 'Future Interns',
-    employmentType: 'Internship',
-    location: 'Remote',
-    title: 'Data Science & Analytics Intern',
-    description:
-      'Built Power BI dashboards with 15+ KPIs; integrated hosted generative / LLM APIs for automated reporting (~60% faster reporting); developed Python web scraping pipelines (~40% time savings on data collection).',
-    stack: 'Power BI · Python · Generative APIs · Web scraping · Business intelligence · DAX',
-  },
-  {
-    period: 'Jul 2024 — Sep 2024',
-    company: 'Unified Mentor Private Limited',
-    employmentType: 'Internship',
-    location: 'Gurugram, Haryana, India · Hybrid',
-    title: 'Data Science Intern',
-    description:
-      'Applied Python, R, SQL, and JavaScript to data science tasks: analysis, visualization, and starter ML flows. Collaborated on data-driven prototypes and documentation in a mentor-led internship setting.',
-    stack: 'Python · R · SQL · JavaScript · Data analysis · Machine learning foundations',
-  },
-  {
-    period: 'May 2023 — Jul 2023',
-    company: 'Amazon Web Services (AWS)',
-    employmentType: 'Internship',
-    location: 'Remote',
-    title: 'AI / ML Intern',
-    description:
-      'AI/ML internship focus: Python, TensorFlow, and AWS services for scalable model training and deployment patterns. Worked through structured cloud and ML labs with emphasis on production-minded design.',
-    stack: 'Python · TensorFlow · AWS · Cloud ML · Model workflows',
-  },
-  {
-    period: 'Jul 2022 — May 2023',
-    company: 'Entrepreneurship Cell, Galgotias University',
-    employmentType: 'Full-time',
-    location: 'Greater Noida, India · On-site',
-    title: 'Technical Coordinator',
-    description:
-      'Coordinated technical initiatives for the E-Cell: events, student teams, and tooling; problem-solving and execution across hackathons and startup-support activities.',
-    stack: 'Event tech · Coordination · Problem solving · Team collaboration',
-  },
-  {
-    period: 'Aug 2022 — Oct 2022',
-    company: 'READYCODER PVT. LTD.',
-    employmentType: 'Internship',
-    location: 'Delhi, India',
-    title: 'App Developer Intern',
-    description:
-      'Mobile app development internship using Java, Kotlin, Swift, and Flutter—UI work, integrations, and release-minded iteration alongside mentors.',
-    stack: 'Java · Kotlin · Swift · Flutter · Mobile development',
-  },
-  {
-    period: 'Jul 2022 — Sep 2022',
-    company: 'Palo Alto Networks',
-    employmentType: 'Internship',
-    location: 'Remote',
-    title: 'Cyber Security Intern',
-    description:
-      'Exposure to network security, threat analysis, and tools such as Wireshark, Nmap, and Metasploit in a structured internship program; focus on foundational security assessment concepts.',
-    stack: 'Network security · Threat analysis · Wireshark · Nmap · Metasploit · Vulnerability assessment',
-  },
-];
-
-export interface ExpertiseBlock {
-  title: string;
-  body: string;
-  tech: string[];
-}
-
-export const expertise: ExpertiseBlock[] = [
-  {
-    title: 'Analytics & data engineering',
-    body:
-      'I turn messy operational and financial data into reliable reporting: PostgreSQL and SQL-first modeling, Python pipelines, ETL-style workflows, and executive-ready BI. I replace repetitive Excel processes with automation, scraping where needed, and dashboards that leadership actually uses.',
-    tech: [
-      'PostgreSQL',
-      'SQL',
-      'Python',
-      'pandas',
-      'Power BI',
-      'DAX',
-      'ETL / pipelines',
-      'Web scraping',
-      'Excel automation',
-      'KPI & metric design',
+    meta: 'Internship · Remote',
+    roles: [
+      {
+        title: 'Data Science & Analytics Intern',
+        period: 'Sep 2025 – Oct 2025',
+        points: ['Power BI dashboards, LLM-assisted reporting and Python web-scraping pipelines.'],
+      },
     ],
   },
   {
-    title: 'Full-stack platforms & internal tools',
-    body:
-      'I build internal portals and apps end-to-end—REST and real-time APIs, React/Next.js dashboards, Flutter for mobile field workflows, and services wired with Redis, queues, object storage, and multi-tenant-safe, RLS-style backends. Comfortable self-hosting production infra (Docker, nginx, CI/CD) as well as managed platforms. Focus: clarity, durability, and fit for ops teams.',
-    tech: [
-      'NestJS',
-      'FastAPI',
-      'React',
-      'Next.js',
-      'TypeScript',
-      'Flutter',
-      'TypeORM / SQLAlchemy',
-      'Redis',
-      'Socket.IO',
-      'Docker',
-      'GitHub Actions',
-      'Self-hosted infra',
-    ],
-  },
-  {
-    title: 'AI / ML, GenAI & agentic systems',
-    body:
-      'Classical ML and deep learning with clear metrics; Generative AI for reporting, documents, and analytics copilots; agent-inspired patterns—multi-step workflows, tool-calling LLMs, retrieval (RAG), and guardrailed automation. I prototype in Gradio/Streamlit and design flows that can attach to real APIs and data stores—not demo-only chat.',
-    tech: [
-      'Python',
-      'Hosted LLM APIs',
-      'LLM orchestration',
-      'Agentic workflows',
-      'Tool-calling LLMs',
-      'RAG',
-      'Transformers',
-      'T5 / summarization',
-      'TensorFlow',
-      'scikit-learn',
-      'CatBoost',
-      'spaCy',
-      'Multimodal prompting',
-      'Gradio',
-      'Streamlit',
+    company: 'Unified Mentor',
+    meta: 'Internship · Gurugram',
+    roles: [
+      {
+        title: 'Data Science Intern',
+        period: 'Jul 2024 – Sep 2024',
+        points: ['Data analysis, visualisation and early ML work in Python, R and SQL.'],
+      },
     ],
   },
 ];
 
-/** Practices aligned with mature product-engineering teams. */
-export interface EngineeringPractice {
-  title: string;
-  body: string;
-  keywords: string[];
-}
+export const earlier =
+  'Earlier: Machine Learning Intern at Suvidha Foundation · App Developer Intern at READYCODER (Flutter) · AICTE–EduSkills virtual internships with AWS Academy (AI/ML) and Palo Alto Networks Academy (cybersecurity) · Technical Coordinator (student volunteer), E-Cell, Galgotias University.';
 
-export const engineeringPractices: EngineeringPractice[] = [
-  {
-    title: 'Reliability & observability',
-    body:
-      'Services designed for failure: meaningful logs, metrics, and trace-friendly boundaries; degraded modes instead of hard outages; clarity when something breaks.',
-    keywords: ['SLO thinking', 'Structured logging', 'Metrics & dashboards', 'On-call mindset'],
-  },
-  {
-    title: 'Security & trust',
-    body:
-      'Least-privilege access, sane secret handling, and OWASP-aware API and data design—especially with multi-tenant and customer data.',
-    keywords: ['AuthN / AuthZ', 'JWT & sessions', 'RLS / tenant isolation', 'Secrets hygiene'],
-  },
-  {
-    title: 'Testing & CI/CD',
-    body:
-      'Automated checks before merge and deploy: unit and integration coverage where it matters, pipelines that block bad releases.',
-    keywords: ['GitHub Actions', 'Regression safety', 'Test pyramid', 'Quality gates'],
-  },
-  {
-    title: 'Performance & data efficiency',
-    body:
-      'Measure before optimizing: SQL and indexing, caching layers, async jobs for heavy work—balanced with cost and simplicity.',
-    keywords: ['Query tuning', 'Redis / cache', 'Background jobs', 'Profiling'],
-  },
-  {
-    title: 'Distributed & async patterns',
-    body:
-      'Idempotent APIs, queues, backpressure, and honesty about consistency tradeoffs—so systems survive real traffic and retries.',
-    keywords: ['Message queues', 'Idempotency', 'Event-driven slices', 'CAP tradeoffs'],
-  },
-  {
-    title: 'Ownership & collaboration',
-    body:
-      'Readable diffs, design notes, and crisp tradeoff communication—how strong teams align before and after code ships.',
-    keywords: ['Code review', 'Design docs', 'Stakeholder clarity', 'Mentorship'],
-  },
+export const education = 'B.Tech, Computer Science · Galgotias University · 2021–2025';
+
+export const skills: { group: string; items: string[] }[] = [
+  { group: 'Backend', items: ['TypeScript', 'NestJS', 'Python', 'FastAPI', 'PostgreSQL', 'TypeORM', 'SQLAlchemy', 'Redis', 'REST', 'WebSockets'] },
+  { group: 'Frontend & mobile', items: ['React', 'Next.js', 'Flutter'] },
+  { group: 'Applied AI', items: ['LLM APIs', 'Structured outputs', 'Tool calling', 'RAG', 'spaCy', 'Hugging Face', 'scikit-learn'] },
+  { group: 'Infrastructure', items: ['Docker', 'nginx', 'GitHub Actions', 'Linux', 'Hetzner', 'Cloudflare R2'] },
+  { group: 'Data', items: ['SQL', 'pandas', 'Power BI'] },
+];
+
+export const now = [
+  'Going deeper into AI agents and how to evaluate them properly.',
+  'Sharpening data structures & algorithms in Python, and system design.',
+  'Turning FieldPulse into a product other distributors can use.',
 ];
