@@ -5,7 +5,7 @@
 
 **Full-Stack AI Engineer** · Mumbai, India
 
-_I build production platforms businesses run on every day, end to end, and add AI where it actually helps._
+_I build production platforms that businesses run on every day, end to end, and add AI where it actually helps._
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=netlify&logoColor=white)](https://commanderportfolio.netlify.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aditya-singh-89b884189)
@@ -18,9 +18,10 @@ _I build production platforms businesses run on every day, end to end, and add A
 
 ### Now
 
-- **Software Engineer – AI & Platforms @ ELETTRO** (Jun 2026 – present): sole engineer on FieldPulse (used daily by a 10–25 person sales team) and the Intelligence Portal (sales reporting cut from days to minutes). Joined as Analytics Engineer in Jan 2026.
-- Solo-built **FieldPulse** (~173 REST endpoints, 26 entities), later spun out as **[fieldpulse.in](https://fieldpulse.in)**, and the **ELETTRO Intelligence Portal** (40+ endpoints) with LLM features: structured outputs and RAG search.
-- Production focus: retry logic, idempotent async handlers, structured logging, RBAC, multi-tenant / row-level security, rate limiting.
+- **Software Engineer – AI & Platforms @ ELETTRO** (Jun 2026 – present; joined as Analytics Engineer in Jan 2026). Sole engineer on two platforms the company runs on every day.
+- **FieldPulse** ([fieldpulse.in](https://fieldpulse.in)): used daily by a 10–25 person sales team. Moved visit reporting off WhatsApp and Excel, gives managers same-day visibility, and flags fake visits.
+- **ELETTRO Intelligence Portal**: cut sales reporting from days of manual Excel work to minutes, with an LLM assistant over the sales data (structured outputs + RAG).
+- Going deeper into **AI agents and evaluation**.
 
 ---
 
@@ -28,11 +29,11 @@ _I build production platforms businesses run on every day, end to end, and add A
 
 | Project | What it is | Stack |
 |--------|-------------|--------|
-| [**FieldPulse**](https://fieldpulse.in) · [case study](https://github.com/Commanderadi/fieldpulse-case-study) | Field sales force automation for manufacturers and distributors. Flutter app with GPS-verified visit check-in and photo-verified odometer capture, React admin dashboard with a live fraud-detection map, ~173 REST endpoints / 26 DB entities. Self-hosted on Hetzner with CI/CD. | NestJS · TypeORM · PostgreSQL · Redis · Socket.IO · React · Flutter · Cloudflare R2 |
-| [**ELETTRO Intelligence Platform**](https://github.com/Commanderadi/elettro-intelligence-case-study) · [case study](https://github.com/Commanderadi/elettro-intelligence-case-study) | Multi-tenant sales analytics for KN Elettro Industries (~11K LOC, 40+ endpoints). Excel/CSV ingestion with geo-enrichment, RFM segmentation, interactive India map, product analytics, automated PDF reports and an AI chatbot over sales data. | Next.js · FastAPI · SQLAlchemy · PostgreSQL (Neon) · Leaflet · Recharts · LLM APIs |
-| [**QuantumTrade Pro**](https://github.com/Commanderadi/quantumtrade-pro) | Market intelligence for Indian and global markets: live NIFTY 50 / SENSEX and NSE/BSE data, WazirX / CoinDCX crypto, portfolio tracking, AI trading signals and natural-language market queries. | React · Node · Express · MySQL · JWT · REST |
-| [**Sahay: Community Health**](https://github.com/Commanderadi/Sahay-Community-Health) · [live](https://sahaycommunity.netlify.app/) | Clinic management for NGOs and communities: role-based access (NGO / admin / visitor), clinic search by name and city, REST API secured with JWT, bcrypt and rate limiting. | MongoDB · Express · React · Node · Tailwind |
-| [**Crypto Dashboard**](https://github.com/Commanderadi/crypto-dashboard) · [live](https://intelicrypto.netlify.app/) | Live crypto prices, charts and trends with CatBoost price forecasting. | React · TypeScript · Chart.js · Tailwind · CatBoost |
+| [**FieldPulse**](https://fieldpulse.in) · [case study](https://github.com/Commanderadi/fieldpulse-case-study) | Field sales force automation, built solo and later spun out as a SaaS product. Flutter app with GPS-verified check-ins and OCR-verified odometer capture, a scheduled fraud-detection pipeline, and a React admin with a live map. ~173 REST endpoints, 26 entities, self-hosted on Hetzner with 4 CI/CD pipelines. | NestJS · TypeORM · PostgreSQL · Redis · Socket.IO · React · Flutter · Docker |
+| [**ELETTRO Intelligence Portal**](https://github.com/Commanderadi/elettro-intelligence-case-study) · [case study](https://github.com/Commanderadi/elettro-intelligence-case-study) | Sales analytics for KN Elettro Industries (40+ endpoints) over 26K+ records (₹29.65 Cr). Excel/CSV ingestion with geo-enrichment, RFM segmentation, India map, product analytics, automated PDF reports and an AI assistant over the sales data. | Next.js · FastAPI · SQLAlchemy · PostgreSQL (Neon) · Leaflet · Recharts · LLM APIs |
+| [**Crypto Dashboard**](https://github.com/Commanderadi/crypto-dashboard) · [live](https://intelicrypto.netlify.app/) | Live crypto market data and charts (CoinGecko, cached), a news-sentiment API, and JWT auth with watchlist and portfolio. | React · TypeScript · Express · Chart.js · JWT |
+| [**QuantumTrade Pro**](https://github.com/Commanderadi/quantumtrade-pro) | Market dashboard for Indian and global markets: live NIFTY 50 / SENSEX and crypto data, portfolio tracking and risk scoring. | React · Node · Express · MySQL · JWT |
+| [**Sahay: Community Health**](https://github.com/Commanderadi/Sahay-Community-Health) · [live](https://sahaycommunity.netlify.app/) | Clinic platform for NGOs and communities: role-based access (NGO / admin / visitor), clinic search, and a REST API secured with JWT, bcrypt and rate limiting. | MongoDB · Express · React · Node |
 
 ---
 
@@ -40,8 +41,8 @@ _I build production platforms businesses run on every day, end to end, and add A
 
 | Project | What it is | Stack |
 |--------|-------------|--------|
-| [**Autonomous Research Agent**](https://github.com/Commanderadi/autonomous_research_agent) | Scrapes articles, processes them with spaCy and summarizes with a Hugging Face T5 model (~10–30 s per article). Scheduled runs with email/webhook alerts, Gradio UI, deployed on Hugging Face Spaces. | Python · spaCy · Transformers · Gradio · newspaper3k · APScheduler |
-| [**Financial Analytics**](https://github.com/Commanderadi/Financial-Analytics) | AAPL / GOOGL / MSFT via yfinance: MA, EMA and RSI feature engineering, EDA, and Random Forest price regression (MAE / MSE). | Python · pandas · yfinance · scikit-learn |
+| [**Autonomous Research Agent**](https://github.com/Commanderadi/autonomous_research_agent) | Scheduled NLP agent: collects articles, extracts entities with spaCy, summarizes them with a Hugging Face T5 model (~10–30 s per article), with email/webhook alerts and a Gradio UI. | Python · spaCy · Transformers · Gradio · APScheduler |
+| [**Financial Analytics**](https://github.com/Commanderadi/Financial-Analytics) | AAPL / GOOGL / MSFT via yfinance: MA, EMA and RSI features, EDA, and Random Forest price regression (MAE / MSE). | Python · pandas · yfinance · scikit-learn |
 | [**College Event Feedback Analysis**](https://github.com/Commanderadi/College-Event-Feedback-Analysis) | Survey KPIs and NLTK VADER sentiment analysis. | Python · pandas · NLTK · seaborn |
 | [**Vehicle Detection**](https://github.com/Commanderadi/Vehicle-Detection) | Haar cascades + YOLOv3 (COCO) on images and video. | Python · OpenCV · YOLOv3 |
 | [**Pedestrian Detection**](https://github.com/Commanderadi/Pedestrian-detection) | HOG + SVM on images and live webcam. | Python · OpenCV |
@@ -62,42 +63,24 @@ _I build production platforms businesses run on every day, end to end, and add A
 
 ### Tech stack
 
-**Languages** · Python · TypeScript / JavaScript · SQL · Dart · Java · C++
+**Languages** · TypeScript / JavaScript · Python · SQL · Dart
 
 **Backend & APIs** · NestJS · FastAPI · Node.js · Express · REST · WebSockets (Socket.IO) · TypeORM · SQLAlchemy · JWT
 
-**Frontend & Mobile** · React · Next.js · Flutter (Riverpod, go_router) · Tailwind · TanStack Query · Zustand · Recharts · Leaflet
+**Applied AI** · Hosted LLM APIs · structured outputs · tool calling · RAG · spaCy · Hugging Face Transformers · scikit-learn
 
-**Data & BI** · PostgreSQL (Neon) · MySQL · MongoDB · pandas · Power BI · DAX · ETL pipelines · web scraping · Excel automation
+**Frontend & Mobile** · React · Next.js · Flutter · Recharts · Leaflet
 
-**ML** · scikit-learn · XGBoost · CatBoost · TensorFlow · Transformers · spaCy · NLTK · SHAP · OpenCV
+**Data** · PostgreSQL · MySQL · MongoDB · Redis · pandas · Power BI
 
-**Generative AI** · Hosted LLM APIs · structured outputs · function / tool calling · RAG
-
-**Cloud & DevOps** · Docker · GitHub Actions CI/CD · Hetzner · nginx · Let's Encrypt · Cloudflare R2 · Redis · Firebase · Sentry
-
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white" alt="NestJS" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
-  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
-  <img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter" />
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis" />
-  <img src="https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=black" alt="Power BI" />
-  <img src="https://img.shields.io/badge/Hugging_Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
-  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
-</p>
+**Infrastructure** · Docker · GitHub Actions CI/CD · nginx · Hetzner · Cloudflare R2 · Linux
 
 ---
 
 ### Background
 
-B.Tech Computer Science, Galgotias University (2025) · Previously: Analyst & Applied AI Engineer at Key's Concept · internships at AWS (AI/ML), Future Interns (Data Science), Unified Mentor, READYCODER and Palo Alto Networks.
+B.Tech Computer Science, Galgotias University (2025) · Previously: Analyst & Applied AI Engineer at Key's Concept · internships at Future Interns (Data Science), Suvidha Foundation (ML), Unified Mentor and READYCODER · AICTE–EduSkills virtual internships with AWS Academy (AI/ML) and Palo Alto Networks Academy (cybersecurity).
 
 ### Open to
 
-Roles in **analytics engineering**, **full-stack / platform engineering** and **applied AI**, especially teams shipping internal tools, data platforms or B2B SaaS. Reach me at **[adityasingh3499@gmail.com](mailto:adityasingh3499@gmail.com)**.
+**Full-Stack AI Engineer**, **AI Engineer** and **backend** roles, especially teams building AI-powered products or B2B SaaS. Reach me at **[adityasingh3499@gmail.com](mailto:adityasingh3499@gmail.com)**.

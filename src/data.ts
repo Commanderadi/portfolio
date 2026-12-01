@@ -137,8 +137,8 @@ export const projects: Project[] = [
     name: 'Crypto Dashboard',
     category: 'Full-stack',
     description:
-      'Live crypto prices, interactive charts and trends, with a CatBoost model for price forecasting.',
-    stack: ['React', 'TypeScript', 'Chart.js', 'CatBoost'],
+      'Live crypto market data and interactive charts from CoinGecko (server-side caching), a news-sentiment API, and JWT login with a personal watchlist and portfolio.',
+    stack: ['React', 'TypeScript', 'Express', 'Chart.js', 'JWT'],
     repo: `${GH}/crypto-dashboard`,
     demo: 'https://intelicrypto.netlify.app',
   },
