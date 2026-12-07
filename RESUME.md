@@ -7,7 +7,7 @@
 
 ## Summary
 
-Full-stack engineer (**TypeScript · Python**) who builds and runs **production platforms used daily** across a manufacturing business: a field-sales mobile app, backend APIs, admin dashboards and a sales intelligence portal, with **applied AI** (LLM APIs, RAG) on top. I own systems end to end: schema and API design, deployment (Docker, CI/CD, self-hosted infrastructure) and day-to-day support.
+Full-stack engineer (**TypeScript · Python**) who builds and runs **production platforms used daily** across a manufacturing business: a field-sales mobile app, backend APIs, admin dashboards and a sales intelligence portal, with applied AI where it helps (on-device OCR, NLP summarisation; an LLM assistant in progress). I own systems end to end: schema and API design, deployment (Docker, CI/CD, self-hosted infrastructure) and day-to-day support.
 
 ---
 
@@ -26,8 +26,8 @@ Noida, India · **June 2021 – June 2025**
 - Built and run **FieldPulse** as sole engineer, used daily by a **10–25 person sales team**; moved visit reporting fully off WhatsApp/Excel, gave managers same-day live visibility. Stack: Flutter app, NestJS + PostgreSQL backend (**190 REST endpoints, 28 entities**) and a React admin panel with a live Socket.IO map.  
 - Built GPS-checked check-ins (50 m geofence blocks fake visits), on-device OCR odometer reading, quotation and sale-order flows, and fraud checks for **mock GPS, speed jumps and idle time** (Redis/Bull queue + scheduled jobs).  
 - Run production on self-hosted infrastructure (Hetzner, Docker, nginx, Redis, Cloudflare R2) with **GitHub Actions** CI/CD for the backend and dashboard. FieldPulse was later spun out as a product (fieldpulse.in).  
-- Built the **Intelligence Portal** (40+ REST endpoints), **cutting sales reporting from days of manual Excel work to minutes**: sales analytics over **26K+ records (₹29.65 Cr revenue tracked)**, customer segmentation, churn signals and an **LLM-powered assistant** using hosted model APIs with retrieval (RAG).  
-- Stack: TypeScript, NestJS, React, Flutter, Python, FastAPI, PostgreSQL, Redis, Docker, CI/CD, LLM APIs.
+- Built the multi-tenant **Intelligence Portal** (**133 API endpoints, ~31K lines**), **cutting sales reporting from days of manual Excel work to minutes**: sales analytics over **26K+ records**, Excel/CSV upload and an hourly Tally sync, RFM segmentation, India map, PDF reports, pending orders, stock and ledger matching, plus a rule-based question box for common sales questions. Building an **LLM assistant** on top (text-to-SQL + RAG over the sales data).  
+- Stack: TypeScript, NestJS, React, Flutter, Python, FastAPI, PostgreSQL, Redis, Docker, GitHub Actions.
 
 *Analytics Engineer (Data & Automation)* · **Jan 2026 – May 2026**  
 - Replaced Excel-heavy sales and operations reporting with centralized PostgreSQL data, Python automation and dashboards for management.  
@@ -58,7 +58,7 @@ Noida, India · **June 2021 – June 2025**
 - **Backend & APIs:** **NestJS**, **FastAPI**, Node.js, Express, **REST**, **WebSockets** (Socket.IO)  
 - **Frontend & mobile:** React, **Next.js**, Flutter, Tailwind, Chart.js  
 - **ML / DL / NLP:** scikit-learn, XGBoost, TensorFlow, **transformers** / pretrained models, **LLM orchestration** (agent-style workflows), spaCy, NLTK, **CatBoost**, SHAP, OpenCV, classical & detector-style CV  
-- **Generative AI & LLMs:** **hosted LLM APIs** (REST), **structured outputs**, **function / tool calling**, **streaming** responses, **multi-provider** integrations, **RAG**, prompt templates and evaluation hooks  
+- **Generative AI & LLMs:** **hosted LLM APIs** (REST), prompt design; currently learning **RAG**, **structured outputs** and **tool calling** by building an LLM assistant  
 - **Tooling:** Gradio, Streamlit, Jupyter for prototyping; **HTTP/REST clients** / OpenAPI-style API testing  
 - **Cloud & DevOps:** **Docker**, **CI/CD** (build, test, deploy automation), object storage, serverless & data-warehouse exposure, **infrastructure-as-code** (familiarity), static / app hosting  
 - **Production & security practices:** territory-scoped data access, caching (**Redis**), auth (**JWT**, sessions), **least-privilege** access, **observability** (structured logs; dashboards and KPIs for pipelines), API **rate limits** / backpressure awareness, clear **design tradeoffs** in review
@@ -70,8 +70,8 @@ Noida, India · **June 2021 – June 2025**
 **FieldPulse (formerly FOAP) — Field Sales Platform** · *NestJS, React, Flutter, PostgreSQL, Redis, object storage, Socket.IO*  
 **3-tier SaaS** for field sales ops: real-time GPS tracking, **offline-first** mobile with odometer photo OCR, visit & quotation management, live admin map. Web dashboard live; Android app in closed testing on Google Play.
 
-**ELETTRO Intelligence** · *Next.js, FastAPI, Supabase, PostgreSQL, Leaflet*  
-**Sales intelligence platform** built for an Indian manufacturer: GST-aware analytics, customer segmentation, churn prediction, AI chatbot, PDF reports. **26K+** real sales records, ₹29.65 Cr revenue tracked.
+**ELETTRO Intelligence** · *Next.js, FastAPI, PostgreSQL, MapLibre, Docker*  
+**Multi-tenant sales intelligence platform** for an Indian manufacturer: Tally sync, customer segmentation, risk scoring, PDF reports, a rule-based question box. **26K+** real sales records.
 
 **Autonomous Research Agent** · *Python, LLM orchestration, transformer models, Gradio*  
 Scheduled NLP research agent: collects articles → **NER** (spaCy) → T5 summarization → **Gradio** UI.

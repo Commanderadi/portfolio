@@ -84,21 +84,23 @@ export const caseStudies: CaseStudy[] = [
       'Silent data bug found and fixed: 1,200+ production rows repaired',
     ],
     built: [
-      'Excel/CSV ingestion with automated geo-enrichment into PostgreSQL',
-      'RFM customer segmentation, risk scoring and Pareto/ABC product analytics',
-      'Interactive India map and fiscal-year-aware PDF reports',
-      'AI assistant over the sales data using hosted LLMs with structured outputs and retrieval (RAG)',
+      'Excel/CSV upload and an hourly Tally sync, with geo-enrichment of customer locations',
+      'RFM customer segmentation, risk scoring and product analytics',
+      'India map (MapLibre), PDF and Excel reports on demand, and a plain-English question box for common sales questions',
+      'Pending orders, stock, party outstanding, ledger matching against customer PDFs, and emailing bills',
+      'Multi-tenant: every query is scoped to the company in the login token',
+      'In progress: an LLM assistant with text-to-SQL and RAG over the sales data',
       'Found and fixed a silent customer-matching bug, backfilling 1,200+ production rows',
     ],
     infra:
-      'Next.js front end, FastAPI with hand-written SQLAlchemy Core, PostgreSQL on Neon, JWT auth.',
+      'Next.js front end, FastAPI with raw SQL through SQLAlchemy Core, PostgreSQL, JWT auth. Runs on Hetzner with Docker Compose and Caddy, deployed by GitHub Actions, with nightly backups to Cloudflare R2.',
     metrics: [
-      { value: '40+', label: 'REST endpoints' },
+      { value: '133', label: 'API endpoints' },
+      { value: '~31K', label: 'lines of code' },
       { value: '26K+', label: 'sales records' },
-      { value: '₹29.65 Cr', label: 'revenue tracked' },
       { value: 'Days → min', label: 'reporting time' },
     ],
-    stack: ['Next.js', 'FastAPI', 'Python', 'PostgreSQL', 'SQLAlchemy', 'Leaflet', 'Recharts', 'LLM APIs'],
+    stack: ['Next.js', 'FastAPI', 'Python', 'PostgreSQL', 'SQLAlchemy Core', 'MapLibre', 'Recharts', 'Docker'],
     caseStudy: 'https://github.com/Commanderadi/elettro-intelligence-case-study',
   },
 ];
@@ -298,13 +300,13 @@ export const education = 'B.Tech, Computer Science · Galgotias University · 20
 export const skills: { group: string; items: string[] }[] = [
   { group: 'Backend', items: ['TypeScript', 'NestJS', 'Python', 'FastAPI', 'PostgreSQL', 'TypeORM', 'SQLAlchemy', 'Redis', 'REST', 'WebSockets'] },
   { group: 'Frontend & mobile', items: ['React', 'Next.js', 'Flutter'] },
-  { group: 'Applied AI', items: ['LLM APIs', 'Structured outputs', 'Tool calling', 'RAG', 'spaCy', 'Hugging Face', 'scikit-learn'] },
+  { group: 'Applied AI', items: ['LLM APIs', 'Hugging Face Transformers', 'spaCy', 'OCR (Google ML Kit)', 'scikit-learn'] },
   { group: 'Infrastructure', items: ['Docker', 'nginx', 'GitHub Actions', 'Linux', 'Hetzner', 'Cloudflare R2'] },
   { group: 'Data', items: ['SQL', 'pandas', 'Power BI'] },
 ];
 
 export const now = [
-  'Going deeper into AI agents and how to evaluate them properly.',
+  'Adding an LLM assistant (text-to-SQL with an evaluation set) to the Intelligence Portal.',
   'Sharpening data structures & algorithms in Python, and system design.',
   'Turning FieldPulse into a product other distributors can use.',
 ];

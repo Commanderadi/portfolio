@@ -20,7 +20,7 @@ _I build production platforms that businesses run on every day, end to end, and 
 
 - **Software Engineer – AI & Platforms @ ELETTRO** (Jun 2026 – present; joined as Analytics Engineer in Jan 2026). Sole engineer on two platforms the company runs on every day.
 - **FieldPulse** ([fieldpulse.in](https://fieldpulse.in)): used daily by a 10–25 person sales team. Moved visit reporting off WhatsApp and Excel, gives managers same-day visibility, and blocks check-ins made away from the shop.
-- **ELETTRO Intelligence Portal**: cut sales reporting from days of manual Excel work to minutes, with an LLM assistant over the sales data (structured outputs + RAG).
+- **ELETTRO Intelligence Portal**: cut sales reporting from days of manual Excel work to minutes. Now building an LLM assistant on top (text-to-SQL + RAG over the sales data).
 - Going deeper into **AI agents and evaluation**.
 
 ---
@@ -30,7 +30,7 @@ _I build production platforms that businesses run on every day, end to end, and 
 | Project | What it is | Stack |
 |--------|-------------|--------|
 | [**FieldPulse**](https://fieldpulse.in) · [case study](https://github.com/Commanderadi/fieldpulse-case-study) | Field sales force automation, built solo and later spun out as a SaaS product. Flutter app with geofenced check-ins and on-device OCR odometer reading, fraud flags for mock GPS, speed jumps and idling, and a React admin with a live map. 190 REST endpoints, 28 entities, self-hosted on Hetzner with GitHub Actions CI/CD. | NestJS · TypeORM · PostgreSQL · Redis · Socket.IO · React · Flutter · Docker |
-| [**ELETTRO Intelligence Portal**](https://github.com/Commanderadi/elettro-intelligence-case-study) · [case study](https://github.com/Commanderadi/elettro-intelligence-case-study) | Sales analytics for KN Elettro Industries (40+ endpoints) over 26K+ records (₹29.65 Cr). Excel/CSV ingestion with geo-enrichment, RFM segmentation, India map, product analytics, automated PDF reports and an AI assistant over the sales data. | Next.js · FastAPI · SQLAlchemy · PostgreSQL (Neon) · Leaflet · Recharts · LLM APIs |
+| [**ELETTRO Intelligence Portal**](https://github.com/Commanderadi/elettro-intelligence-case-study) · [case study](https://github.com/Commanderadi/elettro-intelligence-case-study) | Multi-tenant sales analytics for KN Elettro Industries (133 API endpoints, ~31K lines) over 26K+ records. Excel/CSV upload and hourly Tally sync with geo-enrichment, RFM segmentation, India map, PDF reports, pending orders, stock, ledger matching and emailed bills. | Next.js · FastAPI · PostgreSQL · MapLibre · Recharts · Docker |
 | [**Crypto Dashboard**](https://github.com/Commanderadi/crypto-dashboard) · [live](https://intelicrypto.netlify.app/) | Live crypto market data and charts (CoinGecko, cached), a news-sentiment API, and JWT auth with watchlist and portfolio. | React · TypeScript · Express · Chart.js · JWT |
 | [**QuantumTrade Pro**](https://github.com/Commanderadi/quantumtrade-pro) | Market dashboard for Indian and global markets: live NIFTY 50 / SENSEX and crypto data, portfolio tracking and risk scoring. | React · Node · Express · MySQL · JWT |
 | [**Sahay: Community Health**](https://github.com/Commanderadi/Sahay-Community-Health) · [live](https://sahaycommunity.netlify.app/) | Clinic platform for NGOs and communities: role-based access (NGO / admin / visitor), clinic search, and a REST API secured with JWT, bcrypt and rate limiting. | MongoDB · Express · React · Node |
@@ -67,9 +67,9 @@ _I build production platforms that businesses run on every day, end to end, and 
 
 **Backend & APIs** · NestJS · FastAPI · Node.js · Express · REST · WebSockets (Socket.IO) · TypeORM · SQLAlchemy · JWT
 
-**Applied AI** · Hosted LLM APIs · structured outputs · tool calling · RAG · spaCy · Hugging Face Transformers · scikit-learn
+**Applied AI** · LLM APIs · Hugging Face Transformers · spaCy · on-device OCR (Google ML Kit) · scikit-learn
 
-**Frontend & Mobile** · React · Next.js · Flutter · Recharts · Leaflet
+**Frontend & Mobile** · React · Next.js · Flutter · Recharts · Leaflet · MapLibre
 
 **Data** · PostgreSQL · MySQL · MongoDB · Redis · pandas · Power BI
 
