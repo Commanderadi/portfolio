@@ -79,7 +79,7 @@ _I build production platforms that businesses run on every day, end to end, and 
 
 ### Background
 
-B.Tech Computer Science, Galgotias University (2025) · Previously: Analyst & Applied AI Engineer at Key's Concept · internships at Future Interns (Data Science), Suvidha Foundation (ML), Unified Mentor and READYCODER · AICTE–EduSkills virtual internships with AWS Academy (AI/ML) and Palo Alto Networks Academy (cybersecurity).
+B.Tech Computer Science, Galgotias University (2025) · Previously: Analyst & Applied AI Engineer at Key Concept (family firm) · internships at Future Interns (Data Science), Suvidha Foundation (ML), Unified Mentor and READYCODER · AICTE–EduSkills virtual internships with AWS Academy (AI/ML) and Palo Alto Networks Academy (cybersecurity).
 
 ### Open to
 

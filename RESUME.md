@@ -32,10 +32,9 @@ Noida, India · **June 2021 – June 2025**
 *Analytics Engineer (Data & Automation)* · **Jan 2026 – May 2026**  
 - Replaced Excel-heavy sales and operations reporting with centralized PostgreSQL data, Python automation and dashboards for management.  
 
-**Key's Concept** — *Analyst & Applied AI Engineer* · Mumbai Metropolitan Region · Part-time · **Jul 2025 – Dec 2025**  
-- Analyzed financial and tax-adjacent data (portfolios, ITR context, insurance) for **50+ clients**; surfaced optimization and planning insights.  
-- **Automated reporting** with Python and Excel; cut manual effort ~**40%** on recurring ITR and portfolio-tracking tasks.  
-- Built **internal analytics dashboards** for firm KPIs, retention, and service delivery; explored **GenAI** for documents, segmentation, and forecasting.
+**Key Concept** (family firm) — *Analyst & Applied AI Engineer* · Mumbai · **Jul 2025 – Dec 2025**  
+- Kept client tax and investment records in Excel, built firm summaries, and used LLM tools to draft client emails.  
+- Wrote Python scripts to automate recurring reports and pull bank-statement and Form 16 data into Excel.
 
 **Future Interns** — *Data Science & Analytics Intern* · Remote · **Sep 2025 – Oct 2025**  
 - Power BI dashboards with **15+ KPIs**; integrated **hosted LLM / generative APIs** for automated reporting (**~60%** faster reporting cycle).  

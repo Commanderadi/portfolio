@@ -254,8 +254,8 @@ export const experience: Job[] = [
     ],
   },
   {
-    company: 'Key’s Concept',
-    meta: 'Part-time · Mumbai',
+    company: 'Key Concept',
+    meta: 'Family firm · Mumbai',
     roles: [
       {
         title: 'Analyst & Applied AI Engineer',
