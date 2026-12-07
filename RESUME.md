@@ -23,9 +23,9 @@ Noida, India · **June 2021 – June 2025**
 **ELETTRO** · Mumbai, India · Full-time
 
 *Software Engineer – AI & Platforms* · **Jun 2026 – Present**  
-- Built and run **FieldPulse** as sole engineer, used daily by a **10–25 person sales team**; moved visit reporting fully off WhatsApp/Excel, gave managers same-day live visibility, and its fraud checks flag fake visits and curb inflated travel/fuel claims. Stack: Flutter app (16 releases), NestJS + PostgreSQL backend (~173 REST endpoints, 26 entities) and a React admin panel with a live Socket.IO map.  
-- Built GPS-verified visit check-ins, OCR-verified odometer capture, quotation-to-invoice flows and a scheduled **fraud-detection pipeline** (mock GPS, impossible speed, idle time).  
-- Run production on self-hosted infrastructure (Hetzner, Docker, nginx, Redis, Cloudflare R2) with **4 GitHub Actions pipelines** for deploys and signed Android builds. FieldPulse was later spun out as a SaaS product (fieldpulse.in).  
+- Built and run **FieldPulse** as sole engineer, used daily by a **10–25 person sales team**; moved visit reporting fully off WhatsApp/Excel, gave managers same-day live visibility. Stack: Flutter app, NestJS + PostgreSQL backend (**190 REST endpoints, 28 entities**) and a React admin panel with a live Socket.IO map.  
+- Built GPS-checked check-ins (50 m geofence blocks fake visits), on-device OCR odometer reading, quotation and sale-order flows, and fraud checks for **mock GPS, speed jumps and idle time** (Redis/Bull queue + scheduled jobs).  
+- Run production on self-hosted infrastructure (Hetzner, Docker, nginx, Redis, Cloudflare R2) with **GitHub Actions** CI/CD for the backend and dashboard. FieldPulse was later spun out as a product (fieldpulse.in).  
 - Built the **Intelligence Portal** (40+ REST endpoints), **cutting sales reporting from days of manual Excel work to minutes**: sales analytics over **26K+ records (₹29.65 Cr revenue tracked)**, customer segmentation, churn signals and an **LLM-powered assistant** using hosted model APIs with retrieval (RAG).  
 - Stack: TypeScript, NestJS, React, Flutter, Python, FastAPI, PostgreSQL, Redis, Docker, CI/CD, LLM APIs.
 
@@ -61,7 +61,7 @@ Noida, India · **June 2021 – June 2025**
 - **Generative AI & LLMs:** **hosted LLM APIs** (REST), **structured outputs**, **function / tool calling**, **streaming** responses, **multi-provider** integrations, **RAG**, prompt templates and evaluation hooks  
 - **Tooling:** Gradio, Streamlit, Jupyter for prototyping; **HTTP/REST clients** / OpenAPI-style API testing  
 - **Cloud & DevOps:** **Docker**, **CI/CD** (build, test, deploy automation), object storage, serverless & data-warehouse exposure, **infrastructure-as-code** (familiarity), static / app hosting  
-- **Production & security practices:** Multi-tenant / **RLS** patterns, caching (**Redis**), auth (**JWT**, sessions), **least-privilege** access, **observability** (structured logs; dashboards and KPIs for pipelines), API **rate limits** / backpressure awareness, clear **design tradeoffs** in review
+- **Production & security practices:** territory-scoped data access, caching (**Redis**), auth (**JWT**, sessions), **least-privilege** access, **observability** (structured logs; dashboards and KPIs for pipelines), API **rate limits** / backpressure awareness, clear **design tradeoffs** in review
 
 ---
 

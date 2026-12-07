@@ -19,7 +19,7 @@ _I build production platforms that businesses run on every day, end to end, and 
 ### Now
 
 - **Software Engineer – AI & Platforms @ ELETTRO** (Jun 2026 – present; joined as Analytics Engineer in Jan 2026). Sole engineer on two platforms the company runs on every day.
-- **FieldPulse** ([fieldpulse.in](https://fieldpulse.in)): used daily by a 10–25 person sales team. Moved visit reporting off WhatsApp and Excel, gives managers same-day visibility, and flags fake visits.
+- **FieldPulse** ([fieldpulse.in](https://fieldpulse.in)): used daily by a 10–25 person sales team. Moved visit reporting off WhatsApp and Excel, gives managers same-day visibility, and blocks check-ins made away from the shop.
 - **ELETTRO Intelligence Portal**: cut sales reporting from days of manual Excel work to minutes, with an LLM assistant over the sales data (structured outputs + RAG).
 - Going deeper into **AI agents and evaluation**.
 
@@ -29,7 +29,7 @@ _I build production platforms that businesses run on every day, end to end, and 
 
 | Project | What it is | Stack |
 |--------|-------------|--------|
-| [**FieldPulse**](https://fieldpulse.in) · [case study](https://github.com/Commanderadi/fieldpulse-case-study) | Field sales force automation, built solo and later spun out as a SaaS product. Flutter app with GPS-verified check-ins and OCR-verified odometer capture, a scheduled fraud-detection pipeline, and a React admin with a live map. ~173 REST endpoints, 26 entities, self-hosted on Hetzner with 4 CI/CD pipelines. | NestJS · TypeORM · PostgreSQL · Redis · Socket.IO · React · Flutter · Docker |
+| [**FieldPulse**](https://fieldpulse.in) · [case study](https://github.com/Commanderadi/fieldpulse-case-study) | Field sales force automation, built solo and later spun out as a SaaS product. Flutter app with geofenced check-ins and on-device OCR odometer reading, fraud flags for mock GPS, speed jumps and idling, and a React admin with a live map. 190 REST endpoints, 28 entities, self-hosted on Hetzner with GitHub Actions CI/CD. | NestJS · TypeORM · PostgreSQL · Redis · Socket.IO · React · Flutter · Docker |
 | [**ELETTRO Intelligence Portal**](https://github.com/Commanderadi/elettro-intelligence-case-study) · [case study](https://github.com/Commanderadi/elettro-intelligence-case-study) | Sales analytics for KN Elettro Industries (40+ endpoints) over 26K+ records (₹29.65 Cr). Excel/CSV ingestion with geo-enrichment, RFM segmentation, India map, product analytics, automated PDF reports and an AI assistant over the sales data. | Next.js · FastAPI · SQLAlchemy · PostgreSQL (Neon) · Leaflet · Recharts · LLM APIs |
 | [**Crypto Dashboard**](https://github.com/Commanderadi/crypto-dashboard) · [live](https://intelicrypto.netlify.app/) | Live crypto market data and charts (CoinGecko, cached), a news-sentiment API, and JWT auth with watchlist and portfolio. | React · TypeScript · Express · Chart.js · JWT |
 | [**QuantumTrade Pro**](https://github.com/Commanderadi/quantumtrade-pro) | Market dashboard for Indian and global markets: live NIFTY 50 / SENSEX and crypto data, portfolio tracking and risk scoring. | React · Node · Express · MySQL · JWT |

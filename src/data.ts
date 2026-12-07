@@ -16,8 +16,8 @@ export const profile = {
 
 export const stats = [
   { value: '2', label: 'production platforms used daily' },
-  { value: '210+', label: 'REST endpoints shipped' },
-  { value: '16', label: 'mobile app releases' },
+  { value: '190', label: 'REST endpoints in FieldPulse' },
+  { value: '28', label: 'database entities' },
   { value: '26K+', label: 'sales records analysed' },
 ];
 
@@ -49,21 +49,21 @@ export const caseStudies: CaseStudy[] = [
       'Used daily by a 10–25 person sales team',
       'Visit reporting moved fully off WhatsApp and Excel',
       'Managers see every rep’s visits live, the same day',
-      'Fake visits get flagged; inflated travel and fuel claims are curbed',
+      'Check-ins away from the shop are blocked; mock GPS, speed jumps and idling get flagged',
     ],
     built: [
-      'Flutter app (29 screens, 16 releases) with GPS-verified visit check-in/out and a background location tracker',
-      'Odometer capture verified with photo EXIF data and OCR',
-      'NestJS + PostgreSQL backend: 20 modules, ~173 REST endpoints, 26 entities (TypeORM)',
-      'Scheduled fraud-detection pipeline (mock GPS, impossible speed, idle time) shown on a live Socket.IO map',
-      'Quotation-to-invoice flows and a React admin dashboard for managers',
+      'Flutter app with GPS-checked visits (50 m geofence), background location tracking and offline sync',
+      'On-device OCR (Google ML Kit) reads odometer photos; photos stored in Cloudflare R2',
+      'NestJS + PostgreSQL backend: 22 modules, 190 REST endpoints, 28 entities (TypeORM)',
+      'Fraud checks for mock GPS, speed jumps and idle time via a Redis/Bull queue and scheduled jobs, plus a live Socket.IO map',
+      'Quotations, sale orders, reimbursements, a distributor portal and a React admin dashboard',
     ],
     infra:
-      'Self-hosted on Hetzner with Docker, nginx, Redis, Cloudflare R2 and Let’s Encrypt. Four GitHub Actions pipelines handle deploys and signed Android builds.',
+      'Self-hosted on Hetzner with Docker, nginx, PostgreSQL, Redis and Cloudflare R2. GitHub Actions builds, tests and deploys the backend and dashboard.',
     metrics: [
-      { value: '~173', label: 'REST endpoints' },
-      { value: '26', label: 'database entities' },
-      { value: '16', label: 'app releases' },
+      { value: '190', label: 'REST endpoints' },
+      { value: '28', label: 'database entities' },
+      { value: '8', label: 'scheduled jobs' },
       { value: '10–25', label: 'daily users' },
     ],
     stack: ['NestJS', 'TypeScript', 'PostgreSQL', 'Flutter', 'React', 'Redis', 'Socket.IO', 'Docker'],
