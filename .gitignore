@@ -22,3 +22,6 @@ linkedin-cover*.png
 # Private resume files (contain phone number) — the site serves public/resume.pdf
 Aditya_Singh_Resume.docx
 Aditya_Singh_Resume.pdf
+
+# Private job search notes
+job-shortlists/
